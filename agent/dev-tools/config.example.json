@@ -1,0 +1,8 @@
+{
+  "supabaseUrl": "https://your-project.supabase.co",
+  "supabaseKey": "your-service-role-key",
+  "tempDir": "./agent-temp",
+  "maxRetries": 3,
+  "fallbackPrinter": "",
+  "updateMode": "manual"
+}

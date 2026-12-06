@@ -1,0 +1,82 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Production
+build/
+dist/
+
+# Environment
+.env
+.env*.local
+
+# Database
+data/*.sqlite*
+data-test-bulk.sqlite*
+data-test-cleanup-events.sqlite*
+data-test-schema-parity.sqlite*
+
+# Uploads (keep directories, ignore contents)
+uploads/originals/*
+!uploads/originals/.gitkeep
+uploads/converted/*
+!uploads/converted/.gitkeep
+
+# Agent temp
+agent-temp/*
+!agent-temp/.gitkeep
+
+# Agent runtime
+agent/*.log
+agent/config.json
+
+# IDE and editor files
+.vscode/settings.json
+.vscode/*.json
+!.vscode/extensions.json
+.DS_Store
+*.swp
+*.swo
+*~
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Build artifacts
+*.tsbuildinfo
+*.exe
+.vercel
+
+# Debug and test output
+graphify-out/
+GRAPHIFY_GUIDE.md
+
+# Playwright MCP artifacts
+.playwright-mcp/
+
+# Generated reports
+.superpowers-report.md
+
+# AI agent / assistant files
+.agents/
+skills-lock.json
+.claude/
+.codex/
+AGENTS.md
+CLAUDE.md
+opencode.json
+capsules/
+cookies.txt
+
+# Old abandoned projects
+electron-agent/
+
+# Packaged shop delivery build (generated, not source)
+dist-shop-package/
+
+# Supabase CLI runtime cache
+supabase/.temp/

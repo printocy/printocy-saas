@@ -1,0 +1,47 @@
+{
+  "name": "printocy",
+  "version": "1.1.0",
+  "description": "Printocy - Self Service Print Kiosk",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:seed": "tsx --env-file-if-exists=.env scripts/seed.ts",
+    "cleanup": "tsx --env-file-if-exists=.env scripts/cleanup.ts",
+    "convert": "tsx --env-file-if-exists=.env scripts/convert.ts",
+    "agent": "tsx agent/src/index.ts",
+    "package:shop": "node scripts/package-for-shop.mjs",
+    "agent:push-update": "node scripts/push-agent-update.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1185.0",
+    "@aws-sdk/s3-request-presigner": "^3.1185.0",
+    "@hyzyla/pdfium": "^2.1.13",
+    "@supabase/ssr": "^0.12.3",
+    "@supabase/supabase-js": "^2.106.0",
+    "@vercel/analytics": "^2.0.1",
+    "lucide-react": "^0.468.0",
+    "next": "^15.1.3",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^5.7.284",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sharp": "^0.35.2",
+    "swr": "^2.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.9"
+  },
+  "allowScripts": {
+    "better-sqlite3@11.10.0": true
+  }
+}

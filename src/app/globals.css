@@ -1,0 +1,18 @@
+/* Split from one 10,056-line file into feature-scoped partials (see
+   docs/ADMIN_PANEL_ANALYSIS.md §3.6). Order matters — several later rules
+   intentionally override earlier ones (e.g. Pricing Panel restyles
+   .btn-primary/.btn-secondary), so these imports must stay in this exact
+   sequence to reproduce the original cascade. */
+@import "./styles/base-and-customer.css";
+@import "./styles/auth-shared.css";
+@import "./styles/shared-ui-primitives.css";
+@import "./styles/admin.css";
+/* The four below were one "mixed-remainder.css" — split by theme, still in
+   the original rule order (cascade-safe contiguous cuts). */
+@import "./styles/effects-and-feedback.css";
+@import "./styles/track-and-timeline.css";
+@import "./styles/admin-delivery.css";
+@import "./styles/workspace-and-account.css";
+@import "./styles/pdf-viewer.css";
+/* delivery.css is imported by src/app/delivery/layout.tsx — its classes are
+   used only by the rider dashboard, so other surfaces don't download it. */

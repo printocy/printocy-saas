@@ -1,0 +1,19 @@
+{
+  "regions": ["bom1"],
+  "functions": {
+    "src/app/api/jobs/route.ts": {
+      "memory": 1024,
+      "maxDuration": 30
+    },
+    "src/app/api/**/*": {
+      "memory": 128,
+      "maxDuration": 15
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/cleanup",
+      "schedule": "0 3 * * *"
+    }
+  ]
+}

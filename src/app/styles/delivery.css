@@ -1,0 +1,352 @@
+/* === Delivery rider dashboard (/delivery) ===
+   Mobile-first. Reuses the app's semantic tokens (--ink, --muted, --accent,
+   --accent-strong, --accent-light, --surface, --border) so light/dark theming
+   stays consistent with the rest of the product. */
+
+.delivery-shell {
+  min-height: 100dvh;
+  background: var(--bg, #f8fafc);
+}
+
+/* --- Topbar --- */
+.delivery-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  padding-top: calc(10px + env(safe-area-inset-top));
+  background: var(--surface, #fff);
+  border-bottom: 1px solid var(--border, #e2e8f0);
+}
+.delivery-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 15.5px;
+  color: var(--ink, #0f172a);
+}
+.delivery-brand svg { color: var(--accent, #E11D48); }
+.delivery-brand em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--accent-strong, #0a5f5a);
+}
+.delivery-topbar-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.delivery-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 10px;
+  background: none;
+  color: var(--muted, #64748b);
+  cursor: pointer;
+  transition: color var(--duration-fast, 150ms) var(--ease-out, ease-out),
+    background var(--duration-fast, 150ms) var(--ease-out, ease-out);
+}
+.delivery-icon-btn:hover,
+.delivery-icon-btn:active {
+  color: var(--accent, #E11D48);
+  background: rgba(225, 29, 72, 0.06);
+}
+.delivery-icon-btn:disabled { opacity: 0.5; cursor: default; }
+
+/* --- Page body --- */
+.delivery-page {
+  padding: 16px;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  max-width: 640px;
+  margin: 0 auto;
+}
+.delivery-greeting {
+  font-size: 14px;
+  color: var(--muted, #64748b);
+  margin-bottom: 16px;
+}
+.delivery-greeting strong { color: var(--ink, #0f172a); }
+
+/* --- Sections --- */
+.delivery-section { margin-bottom: 28px; }
+.delivery-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  color: var(--ink, #0f172a);
+  margin-bottom: 12px;
+}
+.delivery-section h2 svg { color: var(--accent, #E11D48); }
+.delivery-count {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-light, rgba(225, 29, 72, 0.1));
+  color: var(--accent-strong, #0a5f5a);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+}
+.delivery-grid { display: grid; gap: 12px; }
+
+/* --- Order card --- */
+.delivery-card {
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 14px;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  background: var(--surface, #fff);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+.delivery-card.is-claimed {
+  border-left: 3px solid var(--accent, #E11D48);
+}
+.delivery-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.delivery-card-token {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  color: var(--ink, #0f172a);
+  font-variant-numeric: tabular-nums;
+}
+.delivery-card-token svg { color: var(--muted, #64748b); }
+.delivery-card-amount {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--accent-strong, #0a5f5a);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Order flow stepper ---
+   3-column grid, one step per column, dot centered on top with the
+   connector running through its own row behind it, label wraps below.
+   This stays legible at any label length instead of truncating. */
+.delivery-flow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+  margin: 0;
+  padding: 6px 0 2px;
+}
+.delivery-flow-5 { grid-template-columns: repeat(5, 1fr); }
+.delivery-flow-5 .delivery-flow-dot { width: 23px; height: 23px; }
+.delivery-flow-5 .delivery-flow-connector { top: 11px; }
+.delivery-flow-5 .delivery-flow-label { font-size: 10px; max-width: 60px; }
+.delivery-flow-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+  padding: 0 2px;
+}
+.delivery-flow-connector {
+  position: absolute;
+  top: 12px;
+  left: -50%;
+  width: 100%;
+  height: 2px;
+  background: var(--border, #e2e8f0);
+  z-index: 0;
+}
+.delivery-flow-step.done .delivery-flow-connector {
+  background: var(--accent, #E11D48);
+}
+.delivery-flow-dot {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--border, #e2e8f0);
+  background: var(--surface, #fff);
+  color: var(--muted, #64748b);
+}
+.delivery-flow-step.done .delivery-flow-dot {
+  border-color: var(--accent, #E11D48);
+  background: var(--accent, #E11D48);
+  color: #fff;
+}
+.delivery-flow-step.next .delivery-flow-dot {
+  border-color: var(--accent, #E11D48);
+  color: var(--accent-strong, #0a5f5a);
+}
+.delivery-flow-label {
+  font-size: 10.5px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--muted, #64748b);
+  max-width: 72px;
+}
+.delivery-flow-step.done .delivery-flow-label,
+.delivery-flow-step.next .delivery-flow-label {
+  color: var(--ink, #0f172a);
+}
+
+.delivery-card-body { display: grid; gap: 6px; }
+.delivery-card-name {
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--ink, #0f172a);
+}
+.delivery-card-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink, #0f172a);
+}
+.delivery-card-address svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--muted, #64748b);
+}
+.delivery-card-gps {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-light, rgba(225, 29, 72, 0.1));
+  color: var(--accent-strong, #0a5f5a);
+  font-size: 12px;
+  font-weight: 600;
+}
+.delivery-card-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted, #64748b);
+  font-size: 12.5px;
+}
+
+/* --- Action chips (call / navigate / pin) --- */
+.delivery-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.delivery-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 10px;
+  background: none;
+  color: var(--ink, #0f172a);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--duration-fast, 150ms) var(--ease-out, ease-out);
+}
+.delivery-chip-btn:active { background: rgba(15, 23, 42, 0.05); }
+.delivery-chip-btn.primary-chip {
+  border-color: transparent;
+  background: var(--accent-light, rgba(225, 29, 72, 0.1));
+  color: var(--accent-strong, #0a5f5a);
+}
+.delivery-chip-btn.primary-chip:active { background: rgba(225, 29, 72, 0.18); }
+.delivery-chip-btn svg { flex-shrink: 0; }
+
+/* --- Primary action --- */
+.delivery-card-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background: var(--accent, #E11D48);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter var(--duration-fast, 150ms) var(--ease-out, ease-out);
+}
+.delivery-card-action:active { filter: brightness(0.92); }
+.delivery-card-action:disabled { opacity: 0.6; cursor: default; }
+
+/* --- States --- */
+.delivery-error {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  background: rgba(220, 38, 38, 0.06);
+  color: #b91c1c;
+  font-size: 13.5px;
+  margin-bottom: 14px;
+}
+.delivery-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 26px 16px;
+  border: 1px dashed var(--border, #e2e8f0);
+  border-radius: 14px;
+  color: var(--muted, #64748b);
+  font-size: 13.5px;
+  text-align: center;
+}
+.delivery-empty svg { color: var(--accent, #E11D48); opacity: 0.7; }
+
+.delivery-card-skeleton {
+  height: 210px;
+  border-radius: 14px;
+  background: linear-gradient(
+    100deg,
+    var(--surface, #fff) 40%,
+    rgba(148, 163, 184, 0.14) 50%,
+    var(--surface, #fff) 60%
+  );
+  background-size: 200% 100%;
+  border: 1px solid var(--border, #e2e8f0);
+  animation: delivery-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes delivery-shimmer {
+  to { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .delivery-card-skeleton { animation: none; }
+  .delivery-icon-btn, .delivery-chip-btn, .delivery-card-action { transition: none; }
+}
+
+/* Wider screens: two-column pool */
+@media (min-width: 768px) {
+  .delivery-page { max-width: 860px; }
+  .delivery-grid { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+}
