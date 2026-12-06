@@ -1,6 +1,6 @@
 {
   "name": "Printocy Admin",
-  "short_name": "SP Admin",
+  "short_name": "Printocy Admin",
   "description": "Shop dashboard — print queue, payments, and printer control",
   "start_url": "/admin",
   "scope": "/admin",
