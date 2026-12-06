@@ -87,7 +87,7 @@ function exportCSV(days: DailyJobSummary[], range: Range) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `selfprint-accounts-${range}d.csv`;
+  a.download = `printocy-accounts-${range}d.csv`;
   a.click();
   URL.revokeObjectURL(url);
 }

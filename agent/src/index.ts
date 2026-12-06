@@ -104,7 +104,7 @@ async function main() {
   await rotateLogIfNeeded();
   await sweepStaleTempFiles();
 
-  log("=== SelfPrint Agent (Supabase Realtime + Polling) ===");
+  log("=== Printocy Agent (Supabase Realtime + Polling) ===");
   log(`Supabase: ${config.supabaseUrl}`);
   log(`Fallback printer: ${config.fallbackPrinter || "(none)"}`);
   if (!selfUpdateEnabled) {

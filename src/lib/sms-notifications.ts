@@ -17,7 +17,7 @@ export async function sendJobApprovedSms({ phone, token }: JobNotificationInput)
   const formatted = normalizePhoneNumber(phone);
   if (!formatted) return null;
 
-  const message = `Selfprint: Order #${token} has been approved and is ready at the shop! Thank you.`;
+  const message = `Printocy: Order #${token} has been approved and is ready at the shop! Thank you.`;
   return sendSms({ to: formatted, message });
 }
 
@@ -30,7 +30,7 @@ export async function sendOutForDeliverySms({ phone, token, driverName, driverPh
   if (!formatted) return null;
 
   const driverText = driverName ? ` with ${driverName}${driverPhone ? ` (${driverPhone})` : ""}` : "";
-  const message = `Selfprint: Order #${token} is out for delivery${driverText}! Please be available at your delivery location.`;
+  const message = `Printocy: Order #${token} is out for delivery${driverText}! Please be available at your delivery location.`;
   return sendSms({ to: formatted, message });
 }
 
@@ -42,7 +42,7 @@ export async function sendDeliveredSms({ phone, token }: JobNotificationInput) {
   const formatted = normalizePhoneNumber(phone);
   if (!formatted) return null;
 
-  const message = `Selfprint: Order #${token} has been successfully delivered. Thank you for choosing Selfprint!`;
+  const message = `Printocy: Order #${token} has been successfully delivered. Thank you for choosing Printocy!`;
   return sendSms({ to: formatted, message });
 }
 
@@ -55,6 +55,6 @@ export async function sendPaymentReceivedSms({ phone, token, amountPaise }: JobN
   if (!formatted) return null;
 
   const amountText = amountPaise != null ? ` of ₹${(amountPaise / 100).toFixed(2)}` : "";
-  const message = `Selfprint: Payment${amountText} received for Order #${token}. Thank you!`;
+  const message = `Printocy: Payment${amountText} received for Order #${token}. Thank you!`;
   return sendSms({ to: formatted, message });
 }

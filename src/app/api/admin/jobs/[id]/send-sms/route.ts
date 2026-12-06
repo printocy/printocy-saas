@@ -50,7 +50,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     } else if (type === "payment") {
       result = await sendPaymentReceivedSms({ ...input, amountPaise: job.pricePaise });
     } else {
-      const message = customMessage ? String(customMessage).trim() : `Selfprint update for order #${job.token}: Status is ${job.status}.`;
+      const message = customMessage ? String(customMessage).trim() : `Printocy update for order #${job.token}: Status is ${job.status}.`;
       result = await sendSms({ to: job.customerPhone, message });
     }
 

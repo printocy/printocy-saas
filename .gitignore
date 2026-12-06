@@ -11,7 +11,11 @@ dist/
 
 # Environment
 .env
-.env*.local
+.env.local
+.env.production
+.env.*
+!.env.example
+env.text
 
 # Database
 data/*.sqlite*
@@ -80,3 +84,6 @@ dist-shop-package/
 
 # Supabase CLI runtime cache
 supabase/.temp/
+
+.vercel
+.env*

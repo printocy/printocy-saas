@@ -57,7 +57,7 @@ export default function AdminTopbar({
             <Printer size={24} strokeWidth={1.5} />
           </div>
           <div className="brand-text">
-            <span className="brand-name">SelfPrint</span>
+            <span className="brand-name">Printocy</span>
             <span className="brand-tag">Admin</span>
           </div>
         </div>
